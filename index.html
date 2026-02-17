@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аэрофлот — Субсидированные тарифы</title>
+    <meta name="description" content="Интерактивное RPG-руководство по субсидированным тарифам Аэрофлот">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Ambient floating particles -->
+    <div class="ambient-particles">
+        <div class="particle" style="--x: 10%; --y: 20%; --delay: 0s; --dur: 6s; --size: 3px;"></div>
+        <div class="particle" style="--x: 25%; --y: 60%; --delay: 1s; --dur: 8s; --size: 2px;"></div>
+        <div class="particle" style="--x: 40%; --y: 35%; --delay: 2s; --dur: 7s; --size: 4px;"></div>
+        <div class="particle" style="--x: 60%; --y: 75%; --delay: 0.5s; --dur: 9s; --size: 2px;"></div>
+        <div class="particle" style="--x: 75%; --y: 15%; --delay: 3s; --dur: 6s; --size: 3px;"></div>
+        <div class="particle" style="--x: 85%; --y: 50%; --delay: 1.5s; --dur: 8s; --size: 2px;"></div>
+        <div class="particle" style="--x: 50%; --y: 85%; --delay: 4s; --dur: 7s; --size: 3px;"></div>
+        <div class="particle" style="--x: 15%; --y: 45%; --delay: 2.5s; --dur: 10s; --size: 2px;"></div>
+        <div class="particle" style="--x: 90%; --y: 30%; --delay: 1s; --dur: 6s; --size: 2px;"></div>
+        <div class="particle" style="--x: 35%; --y: 90%; --delay: 3.5s; --dur: 9s; --size: 3px;"></div>
+    </div>
+
+    <!-- ═══════════════════ SCREEN 1: CLASS SELECTION ═══════════════════ -->
+    <div id="screen-select" class="screen active">
+        <div class="hero">
+            <div class="hero-emblem">✈</div>
+            <h1>Выбери свой класс</h1>
+            <p class="hero-sub">Выбери одну или две категории пассажиров для изучения</p>
+            <div class="selection-badge" id="selectionBadge">Выбрано: <span id="selCount">0</span> / 2</div>
+        </div>
+
+        <div class="guilds-container">
+            <!-- GUILD 1: ДФО -->
+            <div class="guild" data-guild="dfo">
+                <div class="guild-header" onclick="toggleGuild(this)">
+                    <div class="guild-icon">🗺️</div>
+                    <div class="guild-info">
+                        <h2>Субсидия ДФО</h2>
+                        <span class="guild-desc">Дальневосточный федеральный округ</span>
+                    </div>
+                    <div class="guild-arrow">▼</div>
+                </div>
+                <div class="guild-body">
+                    <label class="class-card" data-id="dfo_str">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="dfo_str"
+                            data-label="Взрослые с пропиской ДФО (STR)" data-guild="Субсидия ДФО">
+                        <div class="class-card-inner">
+                            <span class="class-code">STR</span>
+                            <span class="class-name">Взрослые с пропиской ДФО</span>
+                        </div>
+                    </label>
+                    <label class="class-card" data-id="dfo_str_child">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="dfo_str_child"
+                            data-label="Несопровождаемые дети 5-12 с пропиской ДФО (STR)" data-guild="Субсидия ДФО">
+                        <div class="class-card-inner">
+                            <span class="class-code">STR</span>
+                            <span class="class-name">Несопровождаемые дети 5-12 с пропиской ДФО</span>
+                        </div>
+                    </label>
+                    <label class="class-card" data-id="dfo_chr">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="dfo_chr"
+                            data-label="Сопровождаемые дети 2-12 с пропиской ДФО (CHR)" data-guild="Субсидия ДФО">
+                        <div class="class-card-inner">
+                            <span class="class-code">CHR</span>
+                            <span class="class-name">Сопровождаемые дети 2-12 с пропиской ДФО</span>
+                        </div>
+                    </label>
+                    <label class="class-card" data-id="dfo_chr_infant">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="dfo_chr_infant"
+                            data-label="Младенцы с местом (до 2 лет) с пропиской ДФО (CHR)" data-guild="Субсидия ДФО">
+                        <div class="class-card-inner">
+                            <span class="class-code">CHR</span>
+                            <span class="class-name">Младенцы с местом (до 2 лет) с пропиской ДФО</span>
+                        </div>
+                    </label>
+                    <label class="class-card" data-id="dfo_inf">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="dfo_inf"
+                            data-label="Младенцы без места (до 2 лет) (INF/РМГ)" data-guild="Субсидия ДФО">
+                        <div class="class-card-inner">
+                            <span class="class-code">INF</span>
+                            <span class="class-name">Младенцы без места (до 2 лет)</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- GUILD 2: По возрасту -->
+            <div class="guild" data-guild="age">
+                <div class="guild-header" onclick="toggleGuild(this)">
+                    <div class="guild-icon">👤</div>
+                    <div class="guild-info">
+                        <h2>Субсидия по возрасту</h2>
+                        <span class="guild-desc">Возрастные категории пассажиров</span>
+                    </div>
+                    <div class="guild-arrow">▼</div>
+                </div>
+                <div class="guild-body">
+                    <label class="class-card" data-id="age_scf">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="age_scf"
+                            data-label="Женщины 55+ (SCF)" data-guild="Субсидия по возрасту">
+                        <div class="class-card-inner">
+                            <span class="class-code">SCF</span>
+                            <span class="class-name">Женщины 55+</span>
+                        </div>
+                    </label>
+                    <label class="class-card" data-id="age_scm">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="age_scm"
+                            data-label="Мужчины 60+ (SCM)" data-guild="Субсидия по возрасту">
+                        <div class="class-card-inner">
+                            <span class="class-code">SCM</span>
+                            <span class="class-name">Мужчины 60+</span>
+                        </div>
+                    </label>
+                    <label class="class-card" data-id="age_yth">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="age_yth"
+                            data-label="Молодёжь 12-22 включительно (YTH/МЛА)" data-guild="Субсидия по возрасту">
+                        <div class="class-card-inner">
+                            <span class="class-code">YTH</span>
+                            <span class="class-name">Молодёжь 12-22 включительно</span>
+                        </div>
+                    </label>
+                    <label class="class-card" data-id="age_cnn">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="age_cnn"
+                            data-label="Сопровождаемые дети 2-12 (CNN/РБГ)" data-guild="Субсидия по возрасту">
+                        <div class="class-card-inner">
+                            <span class="class-code">CNN</span>
+                            <span class="class-name">Сопровождаемые дети 2-12</span>
+                        </div>
+                    </label>
+                    <label class="class-card" data-id="age_cnn_infant">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="age_cnn_infant"
+                            data-label="Младенцы с местом (до 2 лет) (CNN/РБГ)" data-guild="Субсидия по возрасту">
+                        <div class="class-card-inner">
+                            <span class="class-code">CNN</span>
+                            <span class="class-name">Младенцы с местом (до 2 лет)</span>
+                        </div>
+                    </label>
+                    <label class="class-card" data-id="age_inf">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="age_inf"
+                            data-label="Младенцы без места (до 2 лет) (INF/РМГ)" data-guild="Субсидия по возрасту">
+                        <div class="class-card-inner">
+                            <span class="class-code">INF</span>
+                            <span class="class-name">Младенцы без места (до 2 лет)</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- GUILD 3: Многодетность -->
+            <div class="guild" data-guild="family">
+                <div class="guild-header" onclick="toggleGuild(this)">
+                    <div class="guild-icon">👨‍👩‍👧‍👦</div>
+                    <div class="guild-info">
+                        <h2>Субсидия по многодетности</h2>
+                        <span class="guild-desc">Многодетные семьи</span>
+                    </div>
+                    <div class="guild-arrow">▼</div>
+                </div>
+                <div class="guild-body">
+                    <label class="class-card" data-id="family_adr">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="family_adr"
+                            data-label="Многодетные семьи (ADR)" data-guild="Субсидия по многодетности">
+                        <div class="class-card-inner">
+                            <span class="class-code">ADR</span>
+                            <span class="class-name">Многодетные семьи (если не попадает под другие категории)</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- GUILD 4: Несопровождаемые дети -->
+            <div class="guild" data-guild="umnr">
+                <div class="guild-header" onclick="toggleGuild(this)">
+                    <div class="guild-icon">🧒</div>
+                    <div class="guild-info">
+                        <h2>Субсидия для несопровождаемых детей</h2>
+                        <span class="guild-desc">Дети без сопровождения взрослых</span>
+                    </div>
+                    <div class="guild-arrow">▼</div>
+                </div>
+                <div class="guild-body">
+                    <label class="class-card" data-id="umnr_yth">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="umnr_yth"
+                            data-label="Несопровождаемый ребёнок 5-12 (YTH)"
+                            data-guild="Субсидия для несопровождаемых детей">
+                        <div class="class-card-inner">
+                            <span class="class-code">YTH</span>
+                            <span class="class-name">Несопровождаемый ребёнок 5-12</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- GUILD 5: Инвалидность -->
+            <div class="guild" data-guild="disability">
+                <div class="guild-header" onclick="toggleGuild(this)">
+                    <div class="guild-icon">♿</div>
+                    <div class="guild-info">
+                        <h2>Субсидия по инвалидности</h2>
+                        <span class="guild-desc">Люди с ограниченными возможностями</span>
+                    </div>
+                    <div class="guild-arrow">▼</div>
+                </div>
+                <div class="guild-body">
+                    <label class="class-card" data-id="dis_1">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="dis_1"
+                            data-label="Инвалиды 1-й группы (DIS)" data-guild="Субсидия по инвалидности">
+                        <div class="class-card-inner">
+                            <span class="class-code">DIS</span>
+                            <span class="class-name">Инвалиды 1-й группы</span>
+                        </div>
+                    </label>
+                    <label class="class-card" data-id="dis_23">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="dis_23"
+                            data-label="Инвалиды с детства 2/3-й группы, 18+ (DIS)"
+                            data-guild="Субсидия по инвалидности">
+                        <div class="class-card-inner">
+                            <span class="class-code">DIS</span>
+                            <span class="class-name">Инвалиды с детства 2/3-й группы, 18+</span>
+                        </div>
+                    </label>
+                    <label class="class-card" data-id="dis_ytr">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="dis_ytr"
+                            data-label="Ребёнок-инвалид 12-18 (YTR)" data-guild="Субсидия по инвалидности">
+                        <div class="class-card-inner">
+                            <span class="class-code">YTR</span>
+                            <span class="class-name">Ребёнок-инвалид 12-18</span>
+                        </div>
+                    </label>
+                    <label class="class-card" data-id="dis_dcd">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="dis_dcd"
+                            data-label="Ребёнок-инвалид 2-12 (DCD)" data-guild="Субсидия по инвалидности">
+                        <div class="class-card-inner">
+                            <span class="class-code">DCD</span>
+                            <span class="class-name">Ребёнок-инвалид 2-12</span>
+                        </div>
+                    </label>
+                    <label class="class-card" data-id="dis_dcd_infant">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="dis_dcd_infant"
+                            data-label="Ребёнок-инвалид с местом (до 2 лет) (DCD)"
+                            data-guild="Субсидия по инвалидности">
+                        <div class="class-card-inner">
+                            <span class="class-code">DCD</span>
+                            <span class="class-name">Ребёнок-инвалид с местом (до 2 лет)</span>
+                        </div>
+                    </label>
+                    <label class="class-card" data-id="dis_inr">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="dis_inr"
+                            data-label="Ребёнок-инвалид без места (до 2 лет) (INR)"
+                            data-guild="Субсидия по инвалидности">
+                        <div class="class-card-inner">
+                            <span class="class-code">INR</span>
+                            <span class="class-name">Ребёнок-инвалид без места (до 2 лет)</span>
+                        </div>
+                    </label>
+                    <label class="class-card" data-id="dis_add">
+                        <input type="checkbox" onchange="onCategoryChange(this)" data-id="dis_add"
+                            data-label="Сопровождающий инвалида (ADD)" data-guild="Субсидия по инвалидности">
+                        <div class="class-card-inner">
+                            <span class="class-code">ADD</span>
+                            <span class="class-name">Сопровождающий инвалида I группы или ребенка-инвалида</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-bar" id="actionBar">
+            <button class="btn-proceed" id="btnProceed" onclick="goToDetails()" disabled>
+                <span>Изучить выбранные классы</span>
+                <span class="btn-arrow">→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ SCREEN 2: DETAIL VIEW ═══════════════════ -->
+    <div id="screen-detail" class="screen">
+        <div class="detail-header">
+            <button class="btn-back" onclick="goBack()">← Назад к выбору</button>
+            <h1>Подробности класса</h1>
+        </div>
+        <div class="detail-columns" id="detailColumns">
+            <!-- Dynamically filled -->
+        </div>
+
+        <!-- Quick navigation sidebar -->
+        <div class="quick-nav" id="quickNav">
+            <button class="quick-nav-toggle" id="quickNavToggle" onclick="toggleQuickNav()" title="Быстрый переход">
+                <span class="quick-nav-icon">☰</span>
+                <span class="quick-nav-badge" id="quickNavBadge">0</span>
+            </button>
+            <div class="quick-nav-panel" id="quickNavPanel">
+                <div class="quick-nav-header">
+                    <span>Быстрый переход</span>
+                    <span class="quick-nav-count">Выбрано: <span id="qnCount">0</span>/2</span>
+                </div>
+                <div class="quick-nav-group">
+                    <div class="quick-nav-group-title">🗺️ ДФО</div>
+                    <button class="qn-btn" data-qn="dfo_str" data-qnlabel="Взрослые с пропиской ДФО (STR)"
+                        data-qnguild="Субсидия ДФО" onclick="qnSelect(this)"><span class="qn-code">STR</span>Взрослые
+                        ДФО</button>
+                    <button class="qn-btn" data-qn="dfo_str_child"
+                        data-qnlabel="Несопровождаемые дети 5-12 с пропиской ДФО (STR)" data-qnguild="Субсидия ДФО"
+                        onclick="qnSelect(this)"><span class="qn-code">STR</span>Дети 5-12 ДФО</button>
+                    <button class="qn-btn" data-qn="dfo_chr"
+                        data-qnlabel="Сопровождаемые дети 2-12 с пропиской ДФО (CHR)" data-qnguild="Субсидия ДФО"
+                        onclick="qnSelect(this)"><span class="qn-code">CHR</span>Дети 2-12 ДФО</button>
+                    <button class="qn-btn" data-qn="dfo_chr_infant"
+                        data-qnlabel="Младенцы с местом (до 2 лет) с пропиской ДФО (CHR)" data-qnguild="Субсидия ДФО"
+                        onclick="qnSelect(this)"><span class="qn-code">CHR</span>Младенцы+м ДФО</button>
+                    <button class="qn-btn" data-qn="dfo_inf" data-qnlabel="Младенцы без места (до 2 лет) (INF/РМГ)"
+                        data-qnguild="Субсидия ДФО" onclick="qnSelect(this)"><span class="qn-code">INF</span>Младенцы
+                        ДФО</button>
+                </div>
+                <div class="quick-nav-group">
+                    <div class="quick-nav-group-title">👤 По возрасту</div>
+                    <button class="qn-btn" data-qn="age_scf" data-qnlabel="Женщины 55+ (SCF)"
+                        data-qnguild="Субсидия по возрасту" onclick="qnSelect(this)"><span
+                            class="qn-code">SCF</span>Женщины 55+</button>
+                    <button class="qn-btn" data-qn="age_scm" data-qnlabel="Мужчины 60+ (SCM)"
+                        data-qnguild="Субсидия по возрасту" onclick="qnSelect(this)"><span
+                            class="qn-code">SCM</span>Мужчины 60+</button>
+                    <button class="qn-btn" data-qn="age_yth" data-qnlabel="Молодёжь 12-22 включительно (YTH/МЛА)"
+                        data-qnguild="Субсидия по возрасту" onclick="qnSelect(this)"><span
+                            class="qn-code">YTH</span>Молодёжь 12-22</button>
+                    <button class="qn-btn" data-qn="age_cnn" data-qnlabel="Сопровождаемые дети 2-12 (CNN/РБГ)"
+                        data-qnguild="Субсидия по возрасту" onclick="qnSelect(this)"><span
+                            class="qn-code">CNN</span>Дети 2-12</button>
+                    <button class="qn-btn" data-qn="age_cnn_infant"
+                        data-qnlabel="Младенцы с местом (до 2 лет) (CNN/РБГ)" data-qnguild="Субсидия по возрасту"
+                        onclick="qnSelect(this)"><span class="qn-code">CNN</span>Младенцы+м</button>
+                    <button class="qn-btn" data-qn="age_inf" data-qnlabel="Младенцы без места (до 2 лет) (INF/РМГ)"
+                        data-qnguild="Субсидия по возрасту" onclick="qnSelect(this)"><span
+                            class="qn-code">INF</span>Младенцы</button>
+                </div>
+                <div class="quick-nav-group">
+                    <div class="quick-nav-group-title">👨‍👩‍👧‍👦 Многодетность</div>
+                    <button class="qn-btn" data-qn="family_adr" data-qnlabel="Многодетные семьи (ADR)"
+                        data-qnguild="Субсидия по многодетности" onclick="qnSelect(this)"><span
+                            class="qn-code">ADR</span>Многодетные</button>
+                </div>
+                <div class="quick-nav-group">
+                    <div class="quick-nav-group-title">🧒 UMNR</div>
+                    <button class="qn-btn" data-qn="umnr_yth" data-qnlabel="Несопровождаемый ребёнок 5-12 (YTH)"
+                        data-qnguild="Субсидия для несопровождаемых детей" onclick="qnSelect(this)"><span
+                            class="qn-code">YTH</span>UMNR 5-12</button>
+                </div>
+                <div class="quick-nav-group">
+                    <div class="quick-nav-group-title">♿ Инвалидность</div>
+                    <button class="qn-btn" data-qn="dis_1" data-qnlabel="Инвалиды 1-й группы (DIS)"
+                        data-qnguild="Субсидия по инвалидности" onclick="qnSelect(this)"><span
+                            class="qn-code">DIS</span>I группа</button>
+                    <button class="qn-btn" data-qn="dis_23" data-qnlabel="Инвалиды с детства 2/3-й группы, 18+ (DIS)"
+                        data-qnguild="Субсидия по инвалидности" onclick="qnSelect(this)"><span
+                            class="qn-code">DIS</span>2/3 группа</button>
+                    <button class="qn-btn" data-qn="dis_ytr" data-qnlabel="Ребёнок-инвалид 12-18 (YTR)"
+                        data-qnguild="Субсидия по инвалидности" onclick="qnSelect(this)"><span
+                            class="qn-code">YTR</span>Реб-инв 12-18</button>
+                    <button class="qn-btn" data-qn="dis_dcd" data-qnlabel="Ребёнок-инвалид 2-12 (DCD)"
+                        data-qnguild="Субсидия по инвалидности" onclick="qnSelect(this)"><span
+                            class="qn-code">DCD</span>Реб-инв 2-12</button>
+                    <button class="qn-btn" data-qn="dis_dcd_infant"
+                        data-qnlabel="Ребёнок-инвалид с местом (до 2 лет) (DCD)" data-qnguild="Субсидия по инвалидности"
+                        onclick="qnSelect(this)"><span class="qn-code">DCD</span>Реб-инв+м</button>
+                    <button class="qn-btn" data-qn="dis_inr" data-qnlabel="Ребёнок-инвалид без места (до 2 лет) (INR)"
+                        data-qnguild="Субсидия по инвалидности" onclick="qnSelect(this)"><span
+                            class="qn-code">INR</span>Реб-инв без м</button>
+                    <button class="qn-btn" data-qn="dis_add" data-qnlabel="Сопровождающий инвалида (ADD)"
+                        data-qnguild="Субсидия по инвалидности" onclick="qnSelect(this)"><span
+                            class="qn-code">ADD</span>Сопровождающий</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ LIGHTBOX ═══════════════════ -->
+    <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img id="lightboxImg" src="" alt="Увеличенный документ">
+    </div>
+
+    <script src="data.js"></script>
+    <script src="data2.js"></script>
+    <script src="data3.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
